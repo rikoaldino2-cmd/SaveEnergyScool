@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dashboard Admin Save Energy School">
+<title>Admin Dashboard — Save Energy School</title>
+
+<style>
+:root{
+    --bg:#f3f7f4;--surface:#fff;--surface-2:#f8fbf9;--text:#17351f;--muted:#718078;
+    --border:#dfe9e2;--primary:#2e7d32;--primary-2:#4caf50;--primary-soft:#e8f5e9;
+    --blue:#1976d2;--blue-soft:#e7f2ff;--yellow:#f9a825;--yellow-soft:#fff5d9;
+    --orange:#ef6c00;--orange-soft:#fff0e4;--red:#d32f2f;--red-soft:#ffebee;
+    --purple:#7b1fa2;--purple-soft:#f3e5f5;--shadow:0 12px 35px rgba(22,72,35,.08);
+    --radius:18px;--sidebar:250px;
+}
+body.dark{
+    --bg:#0d1510;--surface:#17221a;--surface-2:#111b14;--text:#e8f5e9;--muted:#a6b5aa;
+    --border:#293a2e;--primary:#66bb6a;--primary-2:#81c784;--primary-soft:#1b3520;
+    --blue-soft:#122b42;--yellow-soft:#3b3013;--orange-soft:#3a2415;--red-soft:#3a171b;--purple-soft:#2d1935;
+    --shadow:0 12px 35px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:.25s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.hidden{display:none!important}
+.app{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);background:var(--surface);border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;z-index:1000;display:flex;flex-direction:column}
+.brand{padding:24px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.brand-logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#d9f3dc,#8fd596);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 20px rgba(46,125,50,.15)}
+.brand strong{display:block;font-size:14px;color:var(--primary)}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.sidebar-nav{padding:18px 12px;flex:1;overflow:auto}
+.nav-label{font-size:9px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);font-weight:800;padding:10px 12px 7px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:4px;border:1px solid transparent;transition:.2s}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.active{background:var(--primary-soft);color:var(--primary);border-color:rgba(46,125,50,.1)}
+.nav-item .nav-icon{width:24px;text-align:center;font-size:16px}
+.nav-badge{margin-left:auto;background:var(--red-soft);color:var(--red);border-radius:20px;padding:3px 7px;font-size:9px;font-weight:800}
+.sidebar-bottom{padding:14px;border-top:1px solid var(--border)}
+.admin-mini{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--surface-2)}
+.avatar{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--primary),#81c784);display:grid;place-items:center;color:white;font-weight:800;font-size:13px}
+.admin-mini strong{font-size:11px;display:block}.admin-mini small{font-size:9px;color:var(--muted)}
+
+/* MAIN */
+.main-wrap{margin-left:var(--sidebar);width:calc(100% - var(--sidebar));min-width:0}
+.topbar{height:70px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:900}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.mobile-menu{display:none;border:0;background:var(--surface-2);border-radius:10px;width:38px;height:38px}
+.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb strong{color:var(--text)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-btn,.top-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;height:38px;padding:0 11px;font-size:11px;font-weight:700}
+.icon-btn{width:38px;padding:0}.icon-btn:hover,.top-btn:hover{background:var(--surface-2)}
+.hero{padding:30px 28px 78px;background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.17),transparent 30%),linear-gradient(120deg,#155d25,#2f8c39,#55b95c);color:white;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero:before{width:300px;height:300px;right:-100px;top:-150px}.hero:after{width:220px;height:220px;right:28%;bottom:-180px}
+.hero-inner{max-width:1250px;margin:auto;position:relative;z-index:2}
+.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:800;opacity:.9}
+.hero h1{font-size:31px;margin:8px 0 7px}.hero p{font-size:12px;line-height:1.7;max-width:720px;opacity:.9}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:20px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap}.badge{padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);font-size:10px}
+.clock-box{text-align:right}.clock{font-size:22px;font-weight:800}.date{font-size:10px;opacity:.8}
+
+/* CONTENT */
+.content{max-width:1250px;margin:-48px auto 0;padding:0 28px 55px;position:relative;z-index:5}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0;transition:.22s}
+.kpi:hover{transform:translateY(-3px)}.kpi-top{display:flex;align-items:center;justify-content:space-between}.kpi-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px}
+.kpi-trend{font-size:9px;color:var(--primary);font-weight:800}.kpi-label{display:block;color:var(--muted);font-size:9px;margin-top:12px}.kpi-value{font-size:23px;margin-top:2px;display:block}
+.green{background:var(--primary-soft)}.blue{background:var(--blue-soft)}.yellow{background:var(--yellow-soft)}.orange{background:var(--orange-soft)}.red{background:var(--red-soft)}.purple{background:var(--purple-soft)}
+
+.section{margin-top:26px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:14px}.section-title h2{font-size:19px}.section-title p{font-size:10px;color:var(--muted);margin-top:4px}.section-title .actions{display:flex;gap:7px;flex-wrap:wrap}
+.grid-analytics{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:17px;padding:20px;box-shadow:0 7px 25px rgba(22,72,35,.045)}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.card-head h3{font-size:14px}.card-head span{font-size:9px;color:var(--muted)}
+.chart{height:220px;display:flex;align-items:flex-end;gap:12px;padding:10px 3px 0}.bar-col{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px}.bar-value{font-size:9px;font-weight:800}.bar{width:min(44px,80%);min-height:4px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#81c784,#2e7d32);transition:height .45s}.bar-col small{font-size:9px;color:var(--muted)}
+
+.progress-item{margin-bottom:18px}.progress-top{display:flex;justify-content:space-between;font-size:10px;margin-bottom:7px}.progress-top strong{font-size:10px}.track{height:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#2e7d32,#81c784);transition:.5s}.fill.blue-fill{background:linear-gradient(90deg,#1976d2,#64b5f6)}.fill.yellow-fill{background:linear-gradient(90deg,#f9a825,#ffd54f)}.fill.red-fill{background:linear-gradient(90deg,#d32f2f,#ef5350)}
+
+.insight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.insight{padding:15px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2)}.insight strong{font-size:11px}.insight p{font-size:9px;line-height:1.6;color:var(--muted);margin-top:5px}
+
+.toolbar{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:0 7px 25px rgba(22,72,35,.045);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.toolbar-info h3{font-size:14px}.toolbar-info p{font-size:9px;color:var(--muted);margin-top:3px}.filters{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.field{height:36px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);padding:0 10px;font-size:10px;outline:none}.field:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(46,125,50,.08)}.search{min-width:205px}.btn{border:0;border-radius:9px;height:36px;padding:0 11px;font-size:10px;font-weight:750;transition:.18s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--primary);color:white}.btn-soft{background:var(--primary-soft);color:var(--primary)}.btn-blue{background:var(--blue-soft);color:var(--blue)}.btn-red{background:var(--red-soft);color:var(--red)}.btn-neutral{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+
+.bulkbar{display:none;margin-top:10px;background:var(--primary-soft);border:1px solid rgba(46,125,50,.15);border-radius:12px;padding:10px 12px;align-items:center;justify-content:space-between;gap:10px}.bulkbar.show{display:flex}.bulk-actions{display:flex;gap:6px;flex-wrap:wrap}.bulk-count{font-size:10px;font-weight:800;color:var(--primary)}
+
+.reports{margin-top:12px;display:grid;gap:11px}.report-card{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:17px;transition:.2s}.report-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}.report-main{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}.check{width:17px;height:17px;accent-color:var(--primary);margin-top:5px}.report-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--primary-soft)}.report-title h3{font-size:13px;line-height:1.4}.report-title small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.status{padding:6px 9px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}.status-menunggu{background:var(--yellow-soft);color:#996b00}.status-diproses{background:var(--blue-soft);color:var(--blue)}.status-selesai{background:var(--primary-soft);color:var(--primary)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px;padding-left:71px}.meta span{font-size:9px;color:var(--muted);background:var(--surface-2);border:1px solid var(--border);padding:5px 7px;border-radius:7px}.description{font-size:10px;line-height:1.65;color:var(--muted);padding:10px 0 13px;margin-left:71px;border-bottom:1px solid var(--border)}.report-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0 0 71px}.report-id{font-size:8px;color:var(--muted)}.report-actions{display:flex;gap:5px;flex-wrap:wrap}.action{border:0;border-radius:7px;padding:7px 9px;font-size:9px;font-weight:750}.action-detail{background:var(--primary-soft);color:var(--primary)}.action-process{background:var(--blue-soft);color:var(--blue)}.action-finish{background:var(--primary-soft);color:var(--primary)}.action-delete{background:var(--red-soft);color:var(--red)}
+
+.empty{background:var(--surface);border:1px dashed var(--border);border-radius:15px;text-align:center;padding:55px 20px;color:var(--muted)}.empty-icon{font-size:40px;margin-bottom:8px}.empty strong{display:block;color:var(--text);font-size:13px;margin-bottom:4px}.empty p{font-size:10px}
+
+.pagination{display:flex;justify-content:center;gap:5px;margin-top:15px;flex-wrap:wrap}.page-btn{width:32px;height:32px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;font-size:10px}.page-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+
+.activity-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.activity{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:16px}.activity-icon{font-size:22px;margin-bottom:9px}.activity h4{font-size:11px;margin-bottom:4px}.activity p{font-size:9px;color:var(--muted);line-height:1.55}.activity-time{font-size:8px;color:var(--muted);margin-top:9px;display:block}
+
+.footer{background:#17351f;color:white;text-align:center;padding:25px;font-size:9px;margin-top:25px}.footer span{color:#8dd492;font-weight:800}
+
+/* MODAL / TOAST */
+.modal{position:fixed;inset:0;background:rgba(4,18,8,.62);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:15px;z-index:5000}.modal.show{display:flex}.modal-box{background:var(--surface);color:var(--text);width:100%;max-width:650px;max-height:90vh;overflow:auto;border-radius:20px;padding:22px;box-shadow:0 25px 80px rgba(0,0,0,.3);animation:modalIn .22s ease}@keyframes modalIn{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:none}}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:17px}.close{width:34px;height:34px;border:0;border-radius:50%;background:var(--surface-2);color:var(--text);font-size:18px}.detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}.detail-box{padding:12px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px}.detail-box small{display:block;color:var(--muted);font-size:8px;margin-bottom:4px}.detail-box strong{font-size:10px}.detail-description{padding:14px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;font-size:10px;line-height:1.7;margin-bottom:14px}.modal label{font-size:9px;font-weight:800;display:block;margin-bottom:6px}.status-select{width:100%;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);padding:0 9px;font-size:10px;margin-bottom:9px}.save-status{width:100%;height:38px;border:0;border-radius:9px;background:var(--primary);color:white;font-weight:800;font-size:10px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:7000;background:#17351f;color:white;padding:12px 15px;border-radius:10px;font-size:10px;box-shadow:0 15px 35px rgba(0,0,0,.25);transform:translateY(100px);opacity:0;transition:.3s;max-width:340px}.toast.show{transform:none;opacity:1}
+.confirm-box{max-width:420px}.confirm-box p{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 0 17px}.confirm-actions{display:flex;justify-content:flex-end;gap:7px}
+
+/* RESPONSIVE */
+@media(max-width:1150px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.activity-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){:root{--sidebar:0px}.sidebar{transform:translateX(-100%);transition:.25s;width:250px;box-shadow:15px 0 40px rgba(0,0,0,.15)}body.sidebar-open .sidebar{transform:none}.main-wrap{margin-left:0;width:100%}.mobile-menu{display:block}.grid-analytics{grid-template-columns:1fr}}
+@media(max-width:650px){.topbar{padding:0 14px}.hero{padding:25px 15px 70px}.hero h1{font-size:25px}.content{padding:0 14px 40px}.kpi-grid{grid-template-columns:repeat(2,1fr)}.kpi-value{font-size:20px}.toolbar{align-items:stretch}.filters{width:100%;display:grid;grid-template-columns:1fr 1fr}.search{grid-column:1/-1;min-width:0;width:100%}.field,.btn{width:100%}.report-main{grid-template-columns:auto 1fr}.report-main .status{grid-column:2;justify-self:start}.meta,.description,.report-footer{margin-left:0;padding-left:0}.meta{margin-top:12px}.activity-grid{grid-template-columns:1fr}.insight-grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.clock-box{text-align:left}.hero-row{align-items:flex-start}}
+@media(max-width:430px){.kpi-grid{grid-template-columns:1fr}.top-actions .top-btn{display:none}.section-title{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="brand-logo">🌱</div>
+        <div><strong>Save Energy School</strong><small>Administrator Center</small></div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-label">Menu Utama</div>
+        <a href="#overview" class="nav-item active"><span class="nav-icon">📊</span> Overview</a>
+        <a href="#reports" class="nav-item"><span class="nav-icon">📋</span> Semua Laporan <span class="nav-badge" id="sidePending">0</span></a>
+        <a href="#analytics" class="nav-item"><span class="nav-icon">📈</span> Analytics</a>
+        <a href="#activity" class="nav-item"><span class="nav-icon">⚡</span> Aktivitas</a>
+
+        <div class="nav-label">Aksi Cepat</div>
+        <a href="index.html" class="nav-item"><span class="nav-icon">🏠</span> Beranda</a>
+        <button class="nav-item" style="width:100%;border:0;background:transparent;text-align:left" onclick="exportCSV()"><span class="nav-icon">📥</span> Export CSV</button>
+        <button class="nav-item" style="width:100%;border:0;background:transparent;text-align:left" onclick="backupJSON()"><span class="nav-icon">💾</span> Backup Data</button>
+        <label class="nav-item" style="cursor:pointer"><span class="nav-icon">📤</span> Import Data<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="admin-mini">
+            <div class="avatar" id="adminAvatar">A</div>
+            <div><strong id="adminName">Administrator</strong><small>Admin aktif</small></div>
+        </div>
+    </div>
+</aside>
+
+<div class="main-wrap">
+<header class="topbar">
+    <div class="topbar-left">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="breadcrumb">Admin / <strong>Dashboard</strong></div>
+    </div>
+    <div class="top-actions">
+        <button class="top-btn" onclick="window.location.href='index.html'">🏠 Beranda</button>
+        <button class="icon-btn" id="themeBtn" onclick="toggleDarkMode()" title="Mode gelap">🌙</button>
+        <button class="icon-btn" onclick="loadAdminReports();showToast('🔄 Dashboard diperbarui.')" title="Refresh">↻</button>
+        <button class="top-btn" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<section class="hero" id="overview">
+    <div class="hero-inner">
+        <span class="eyebrow">👨‍💼 ADMIN CONTROL CENTER • SAVE ENERGY SCHOOL</span>
+        <h1>Dashboard Pengelolaan Lingkungan Sekolah</h1>
+        <p>Pantau laporan pemborosan air dan energi, kelola status penanganan, analisis data, serta lakukan tindakan administratif dari satu dashboard.</p>
+        <div class="hero-row">
+            <div class="hero-badges">
+                <span class="badge">🟢 Sistem Aktif</span>
+                <span class="badge">📡 Local Data Sync</span>
+                <span class="badge" id="lastUpdate">🕒 Memuat...</span>
+            </div>
+            <div class="clock-box"><div class="clock" id="clock">00:00:00</div><div class="date" id="dateText">Memuat tanggal...</div></div>
+        </div>
+    </div>
+</section>
+
+<main class="content">
+<section class="kpi-grid">
+    <div class="kpi"><div class="kpi-top"><div class="kpi-icon green">📋</div><span class="kpi-trend">ALL</span></div><span class="kpi-label">Total Laporan</span><strong class="kpi-value" id="adminTotal">0</strong></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-icon blue">💧</div><span class="kpi-trend">AIR</span></div><span class="kpi-label">Laporan Air</span><strong class="kpi-value" id="adminWater">0</strong></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-icon yellow">⚡</div><span class="kpi-trend">ENERGI</span></div><span class="kpi-label">Laporan Energi</span><strong class="kpi-value" id="adminEnergy">0</strong></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-icon orange">⏳</div><span class="kpi-trend">TODO</span></div><span class="kpi-label">Menunggu</span><strong class="kpi-value" id="adminPending">0</strong></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-icon purple">🔵</div><span class="kpi-trend">PROSES</span></div><span class="kpi-label">Diproses</span><strong class="kpi-value" id="adminProcessed">0</strong></div>
+    <div class="kpi"><div class="kpi-top"><div class="kpi-icon green">✅</div><span class="kpi-trend">DONE</span></div><span class="kpi-label">Selesai</span><strong class="kpi-value" id="adminCompleted">0</strong></div>
+</section>
+
+<section class="section" id="analytics">
+    <div class="section-title">
+        <div><h2>📈 Analytics & Insight</h2><p>Ringkasan visual kondisi laporan saat ini.</p></div>
+        <div class="actions"><button class="btn btn-soft" onclick="loadAdminReports()">🔄 Sinkronkan</button><button class="btn btn-blue" onclick="printDashboard()">🖨 Cetak</button></div>
+    </div>
+
+    <div class="grid-analytics">
+        <div class="card">
+            <div class="card-head"><h3>📊 Distribusi Laporan</h3><span id="chartSummary">Semua data</span></div>
+            <div class="chart" id="reportChart"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-head"><h3>🎯 Progress Penanganan</h3><span>Real-time</span></div>
+            <div class="progress-item"><div class="progress-top"><span>Penyelesaian laporan</span><strong id="completionPercent">0%</strong></div><div class="track"><div class="fill" id="completionBar" style="width:0%"></div></div></div>
+            <div class="progress-item"><div class="progress-top"><span>Proporsi laporan air</span><strong id="waterPercent">0%</strong></div><div class="track"><div class="fill blue-fill" id="waterBar" style="width:0%"></div></div></div>
+            <div class="progress-item"><div class="progress-top"><span>Proporsi laporan energi</span><strong id="energyPercent">0%</strong></div><div class="track"><div class="fill yellow-fill" id="energyBar" style="width:0%"></div></div></div>
+            <div class="progress-item"><div class="progress-top"><span>Laporan masih menunggu</span><strong id="pendingPercent">0%</strong></div><div class="track"><div class="fill red-fill" id="pendingBar" style="width:0%"></div></div></div>
+        </div>
+    </div>
+
+    <div class="insight-grid">
+        <div class="insight"><strong>💡 Fokus Utama</strong><p id="focusInsight">Belum ada data yang cukup untuk menentukan fokus.</p></div>
+        <div class="insight"><strong>🚦 Kondisi Penanganan</strong><p id="handlingInsight">Belum ada data laporan.</p></div>
+        <div class="insight"><strong>🌱 Rekomendasi</strong><p id="recommendationInsight">Kirim laporan untuk membantu sekolah mengidentifikasi masalah.</p></div>
+    </div>
+</section>
+
+<section class="section" id="reports">
+    <div class="section-title">
+        <div><h2>📋 Kelola Semua Laporan</h2><p>Cari, filter, urutkan, proses, hapus, ekspor, dan kelola banyak laporan sekaligus.</p></div>
+    </div>
+
+    <div class="toolbar">
+        <div class="toolbar-info"><h3>Daftar Laporan</h3><p id="reportCount">Memuat laporan...</p></div>
+        <div class="filters">
+            <input class="field search" id="searchReport" type="search" placeholder="🔎 Cari judul, lokasi, user...">
+            <select class="field" id="filterType"><option value="all">Semua Jenis</option><option value="Air">💧 Air</option><option value="Energi">⚡ Energi</option></select>
+            <select class="field" id="filterStatus"><option value="all">Semua Status</option><option value="Menunggu">⏳ Menunggu</option><option value="Diproses">🔵 Diproses</option><option value="Selesai">✅ Selesai</option></select>
+            <select class="field" id="sortReport"><option value="newest">Terbaru</option><option value="oldest">Terlama</option><option value="title">Judul A-Z</option><option value="status">Status</option></select>
+            <button class="btn btn-neutral" onclick="resetFilters()">Reset</button>
+            <button class="btn btn-soft" onclick="loadAdminReports()">🔄 Refresh</button>
+            <button class="btn btn-blue" onclick="exportCSV()">📥 CSV</button>
+        </div>
+    </div>
+
+    <div class="bulkbar" id="bulkbar">
+        <span class="bulk-count"><span id="selectedCount">0</span> laporan dipilih</span>
+        <div class="bulk-actions">
+            <button class="btn btn-blue" onclick="bulkStatus('Diproses')">🔄 Proses</button>
+            <button class="btn btn-primary" onclick="bulkStatus('Selesai')">✅ Selesaikan</button>
+            <button class="btn btn-red" onclick="bulkDelete()">🗑 Hapus</button>
+            <button class="btn btn-neutral" onclick="clearSelection()">Batal</button>
+        </div>
+    </div>
+
+    <div class="reports" id="adminReports"></div>
+    <div class="pagination" id="pagination"></div>
+</section>
+
+<section class="section" id="activity">
+    <div class="section-title"><div><h2>⚡ Pusat Informasi Admin</h2><p>Fitur tambahan untuk membantu pengelolaan dashboard.</p></div></div>
+    <div class="activity-grid">
+        <div class="activity"><div class="activity-icon">🔄</div><h4>Sinkronisasi Otomatis</h4><p>Dashboard memantau perubahan localStorage sehingga laporan dari halaman user dapat muncul tanpa membuka ulang halaman.</p><span class="activity-time">Aktif setiap 5 detik</span></div>
+        <div class="activity"><div class="activity-icon">📊</div><h4>Analisis Otomatis</h4><p>Jumlah laporan, distribusi jenis, status, persentase penyelesaian, dan insight diperbarui otomatis.</p><span class="activity-time">Diperbarui setiap refresh</span></div>
+        <div class="activity"><div class="activity-icon">💾</div><h4>Backup & Restore</h4><p>Admin dapat menyimpan seluruh data laporan sebagai JSON dan mengembalikannya ketika diperlukan.</p><span class="activity-time">Data lokal browser</span></div>
+        <div class="activity"><div class="activity-icon">🔐</div><h4>Kontrol Admin</h4><p>Status laporan dapat diubah, laporan dapat dihapus, dan detail laporan dapat diperiksa melalui modal.</p><span class="activity-time">Hak akses administrator</span></div>
+    </div>
+</section>
+</main>
+
+<footer class="footer">© 2026 <span>Save Energy School</span> — Admin Dashboard • Smart School Environmental Management</footer>
+</div>
+</div>
+
+<div class="modal" id="detailModal">
+    <div class="modal-box">
+        <div class="modal-head"><h2>📋 Detail Laporan</h2><button class="close" onclick="closeModal()">×</button></div>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<div class="modal" id="confirmModal">
+    <div class="modal-box confirm-box">
+        <div class="modal-head"><h2 id="confirmTitle">Konfirmasi</h2><button class="close" onclick="closeConfirm()">×</button></div>
+        <p id="confirmText">Apakah kamu yakin?</p>
+        <div class="confirm-actions"><button class="btn btn-neutral" onclick="closeConfirm()">Batal</button><button class="btn btn-red" id="confirmYes">Ya, lanjutkan</button></div>
+    </div>
+</div>
+
+<div class="toast" id="toast">Berhasil</div>
+
+<script>
+const REPORT_STORAGE="saveEnergyReports";
+const PAGE_SIZE=6;
+let currentPage=1;
+let selectedIds=new Set();
+let toastTimer=null;
+let confirmCallback=null;
+
+function getReports(){
+    try{
+        const data=localStorage.getItem(REPORT_STORAGE);
+        const parsed=data?JSON.parse(data):[];
+        return Array.isArray(parsed)?parsed:[];
+    }catch(e){console.error(e);return[]}
+}
+function saveReports(reports){
+    localStorage.setItem(REPORT_STORAGE,JSON.stringify(reports));
+    loadAdminReports(false);
+}
+function normalizeReport(r){
+    const type=String(r.type||"Air").toLowerCase()==="energi"?"Energi":"Air";
+    const status=["Menunggu","Diproses","Selesai"].includes(r.status)?r.status:"Menunggu";
+    return {
+        id:String(r.id||Date.now()+"_"+Math.random().toString(36).slice(2)),
+        userId:String(r.userId||""),
+        user:String(r.user||r.reporter||r.username||"User"),
+        username:String(r.username||""),
+        reporter:String(r.reporter||r.user||"User"),
+        className:String(r.className||"-"),
+        type,title:String(r.title||(type==="Air"?"Pemborosan Air":"Pemborosan Energi")),
+        location:String(r.location||"-"),description:String(r.description||"-"),
+        status,date:String(r.date||"-"),time:String(r.time||"-"),
+        createdAt:r.createdAt||null
+    };
+}
+function getNormalized(){return getReports().map(normalizeReport)}
+function setText(id,v){const e=document.getElementById(id);if(e)e.textContent=v}
+function escapeHTML(v){const d=document.createElement("div");d.textContent=String(v??"");return d.innerHTML}
+function escapeAttr(v){return String(v??"").replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+
+function loadAdminReports(resetPage=true){
+    if(resetPage)currentPage=1;
+    let reports=getNormalized();
+    const all=reports.slice();
+
+    const search=(document.getElementById("searchReport")?.value||"").toLowerCase().trim();
+    const type=document.getElementById("filterType")?.value||"all";
+    const status=document.getElementById("filterStatus")?.value||"all";
+    const sort=document.getElementById("sortReport")?.value||"newest";
+
+    if(search)reports=reports.filter(r=>[r.title,r.location,r.description,r.user,r.username,r.type,r.status,r.className].join(" ").toLowerCase().includes(search));
+    if(type!=="all")reports=reports.filter(r=>r.type===type);
+    if(status!=="all")reports=reports.filter(r=>r.status===status);
+
+    if(sort==="newest")reports.sort((a,b)=>dateValue(b)-dateValue(a));
+    if(sort==="oldest")reports.sort((a,b)=>dateValue(a)-dateValue(b));
+    if(sort==="title")reports.sort((a,b)=>a.title.localeCompare(b.title,"id"));
+    if(sort==="status")reports.sort((a,b)=>a.status.localeCompare(b.status,"id"));
+
+    updateStatistics(all); updateChart(all); updateProgress(all); updateInsights(all);
+    setText("reportCount",`${reports.length} dari ${all.length} laporan ditampilkan`);
+    setText("sidePending",all.filter(r=>r.status==="Menunggu").length);
+    renderReports(reports); updatePagination(reports.length); updateLastUpdate();
+}
+function dateValue(r){
+    if(r.createdAt){const n=Date.parse(r.createdAt);if(!isNaN(n))return n}
+    const n=Number(r.id);return isNaN(n)?0:n;
+}
+function updateStatistics(reports){
+    setText("adminTotal",reports.length);
+    setText("adminWater",reports.filter(r=>r.type==="Air").length);
+    setText("adminEnergy",reports.filter(r=>r.type==="Energi").length);
+    setText("adminPending",reports.filter(r=>r.status==="Menunggu").length);
+    setText("adminProcessed",reports.filter(r=>r.status==="Diproses").length);
+    setText("adminCompleted",reports.filter(r=>r.status==="Selesai").length);
+}
+function updateChart(reports){
+    const vals=[
+        ["Total",reports.length],["Air",reports.filter(r=>r.type==="Air").length],
+        ["Energi",reports.filter(r=>r.type==="Energi").length],
+        ["Tunggu",reports.filter(r=>r.status==="Menunggu").length],
+        ["Proses",reports.filter(r=>r.status==="Diproses").length],
+        ["Selesai",reports.filter(r=>r.status==="Selesai").length]
+    ];
+    const max=Math.max(...vals.map(x=>x[1]),1);
+    document.getElementById("reportChart").innerHTML=vals.map(([label,value])=>`
+        <div class="bar-col" title="${value} ${label}">
+            <span class="bar-value">${value}</span>
+            <div class="bar" style="height:${Math.max(4,value/max*82)}%"></div>
+            <small>${label}</small>
+        </div>`).join("");
+    setText("chartSummary",reports.length+" laporan");
+}
+function updateProgress(reports){
+    const total=reports.length;
+    const completed=reports.filter(r=>r.status==="Selesai").length;
+    const water=reports.filter(r=>r.type==="Air").length;
+    const energy=reports.filter(r=>r.type==="Energi").length;
+    const pending=reports.filter(r=>r.status==="Menunggu").length;
+    const pct=n=>total?Math.round(n/total*100):0;
+    setProgress("completion",pct(completed));setProgress("water",pct(water));setProgress("energy",pct(energy));setProgress("pending",pct(pending));
+}
+function setProgress(type,p){
+    const map={completion:["completionPercent","completionBar"],water:["waterPercent","waterBar"],energy:["energyPercent","energyBar"],pending:["pendingPercent","pendingBar"]};
+    const [txt,bar]=map[type];setText(txt,p+"%");const e=document.getElementById(bar);if(e)e.style.width=p+"%";
+}
+function updateInsights(reports){
+    if(!reports.length){
+        setText("focusInsight","Belum ada laporan masuk.");
+        setText("handlingInsight","Belum ada data penanganan.");
+        setText("recommendationInsight","Mulai dengan mengajak warga sekolah melaporkan masalah air dan energi.");
+        return;
+    }
+    const water=reports.filter(r=>r.type==="Air").length, energy=reports.filter(r=>r.type==="Energi").length;
+    const pending=reports.filter(r=>r.status==="Menunggu").length, done=reports.filter(r=>r.status==="Selesai").length;
+    setText("focusInsight",water>energy?"Laporan air lebih dominan. Periksa fasilitas keran, toilet, dan kebocoran.":energy>water?"Laporan energi lebih dominan. Periksa lampu, perangkat listrik, dan kebiasaan penggunaan.":"Jumlah laporan air dan energi relatif seimbang.");
+    setText("handlingInsight",`${done} selesai, ${pending} masih menunggu. ${Math.round(done/reports.length*100)}% laporan telah selesai ditangani.`);
+    setText("recommendationInsight",pending?`Prioritaskan ${pending} laporan yang masih menunggu agar masalah tidak menumpuk.`:"Semua laporan sudah selesai. Pertahankan kebiasaan hemat energi dan air.");
+}
+function renderReports(reports){
+    const container=document.getElementById("adminReports");
+    if(!reports.length){
+        container.innerHTML=`<div class="empty"><div class="empty-icon">📭</div><strong>Tidak ada laporan</strong><p>Belum ada data yang sesuai dengan pencarian atau filter.</p></div>`;
+        return;
+    }
+    const start=(currentPage-1)*PAGE_SIZE;
+    const page=reports.slice(start,start+PAGE_SIZE);
+    container.innerHTML=page.map(renderReportCard).join("");
+}
+function renderReportCard(r){
+    const icon=r.type==="Air"?"💧":"⚡";
+    const cls=r.status==="Selesai"?"status-selesai":r.status==="Diproses"?"status-diproses":"status-menunggu";
+    const checked=selectedIds.has(r.id)?"checked":"";
+    return `<article class="report-card">
+        <div class="report-main">
+            <input class="check report-check" type="checkbox" data-id="${escapeAttr(r.id)}" ${checked} onchange="toggleSelection('${escapeAttr(r.id)}',this.checked)">
+            <div class="report-icon">${icon}</div>
+            <div class="report-title"><h3>${escapeHTML(r.title)}</h3><small>Pelapor: ${escapeHTML(r.user)} • Kelas: ${escapeHTML(r.className)}</small></div>
+            <span class="status ${cls}">${escapeHTML(r.status)}</span>
+        </div>
+        <div class="meta">
+            <span>${icon} ${escapeHTML(r.type)}</span><span>📍 ${escapeHTML(r.location)}</span>
+            <span>👤 ${escapeHTML(r.username||r.user)}</span><span>🕒 ${escapeHTML(r.date)} ${escapeHTML(r.time)}</span>
+        </div>
+        <div class="description">${escapeHTML(r.description)}</div>
+        <div class="report-footer">
+            <span class="report-id">ID: ${escapeHTML(r.id)}</span>
+            <div class="report-actions">
+                <button class="action action-detail" onclick="showDetail('${escapeAttr(r.id)}')">👁 Detail</button>
+                ${r.status==="Menunggu"?`<button class="action action-process" onclick="changeStatus('${escapeAttr(r.id)}','Diproses')">🔄 Proses</button>`:""}
+                ${r.status==="Diproses"?`<button class="action action-finish" onclick="changeStatus('${escapeAttr(r.id)}','Selesai')">✅ Selesai</button>`:""}
+                <button class="action action-delete" onclick="askDelete('${escapeAttr(r.id)}')">🗑 Hapus</button>
+            </div>
+        </div>
+    </article>`;
+}
+function updatePagination(total){
+    const pages=Math.ceil(total/PAGE_SIZE),box=document.getElementById("pagination");
+    if(pages<=1){box.innerHTML="";return}
+    let html="";
+    for(let i=1;i<=pages;i++)html+=`<button class="page-btn ${i===currentPage?"active":""}" onclick="goPage(${i})">${i}</button>`;
+    box.innerHTML=html;
+}
+function goPage(n){currentPage=n;loadAdminReports(false);document.getElementById("reports").scrollIntoView({behavior:"smooth",block:"start"})}
+
+function toggleSelection(id,checked){if(checked)selectedIds.add(String(id));else selectedIds.delete(String(id));updateBulkBar()}
+function updateBulkBar(){setText("selectedCount",selectedIds.size);document.getElementById("bulkbar").classList.toggle("show",selectedIds.size>0)}
+function clearSelection(){selectedIds.clear();updateBulkBar();loadAdminReports(false)}
+function bulkStatus(status){
+    if(!selectedIds.size)return;
+    const reports=getReports();let count=0;
+    reports.forEach(r=>{if(selectedIds.has(String(r.id))){r.status=status;r.updatedAt=new Date().toISOString();count++}});
+    localStorage.setItem(REPORT_STORAGE,JSON.stringify(reports));selectedIds.clear();updateBulkBar();loadAdminReports(false);showToast(`✅ ${count} laporan diubah menjadi ${status}.`);
+}
+function bulkDelete(){
+    if(!selectedIds.size)return;
+    openConfirm("Hapus Laporan Terpilih",`Hapus ${selectedIds.size} laporan yang dipilih?`,()=>{
+        const before=getReports().length;
+        const reports=getReports().filter(r=>!selectedIds.has(String(r.id)));
+        localStorage.setItem(REPORT_STORAGE,JSON.stringify(reports));
+        const count=before-reports.length;selectedIds.clear();updateBulkBar();loadAdminReports();showToast(`🗑 ${count} laporan berhasil dihapus.`);
+    });
+}
+function changeStatus(id,status){
+    const reports=getReports();const i=reports.findIndex(r=>String(r.id)===String(id));
+    if(i<0)return showToast("❌ Laporan tidak ditemukan.");
+    reports[i].status=status;reports[i].updatedAt=new Date().toISOString();
+    localStorage.setItem(REPORT_STORAGE,JSON.stringify(reports));loadAdminReports(false);showToast(`✅ Status menjadi ${status}.`);
+}
+function askDelete(id){openConfirm("Hapus Laporan","Laporan ini akan dihapus dari penyimpanan browser. Tindakan ini tidak dapat dibatalkan.",()=>deleteReport(id))}
+function deleteReport(id){
+    const before=getReports().length;const reports=getReports().filter(r=>String(r.id)!==String(id));
+    if(reports.length===before)return showToast("❌ Laporan tidak ditemukan.");
+    localStorage.setItem(REPORT_STORAGE,JSON.stringify(reports));loadAdminReports();showToast("🗑 Laporan berhasil dihapus.");
+}
+function showDetail(id){
+    const r=getNormalized().find(x=>String(x.id)===String(id));
+    if(!r)return showToast("❌ Laporan tidak ditemukan.");
+    const icon=r.type==="Air"?"💧":"⚡";
+    document.getElementById("modalContent").innerHTML=`
+        <div class="detail-grid">
+            <div class="detail-box"><small>Judul</small><strong>${escapeHTML(r.title)}</strong></div>
+            <div class="detail-box"><small>Jenis</small><strong>${icon} ${escapeHTML(r.type)}</strong></div>
+            <div class="detail-box"><small>Pelapor</small><strong>${escapeHTML(r.user)}</strong></div>
+            <div class="detail-box"><small>Kelas</small><strong>${escapeHTML(r.className)}</strong></div>
+            <div class="detail-box"><small>Username</small><strong>${escapeHTML(r.username||"-")}</strong></div>
+            <div class="detail-box"><small>Lokasi</small><strong>📍 ${escapeHTML(r.location)}</strong></div>
+            <div class="detail-box"><small>Tanggal</small><strong>${escapeHTML(r.date)}</strong></div>
+            <div class="detail-box"><small>Waktu</small><strong>${escapeHTML(r.time)}</strong></div>
+        </div>
+        <div class="detail-description"><strong>Deskripsi Masalah</strong><br><br>${escapeHTML(r.description)}</div>
+        <label>Status Laporan</label>
+        <select class="status-select" id="modalStatus">
+            <option value="Menunggu" ${r.status==="Menunggu"?"selected":""}>⏳ Menunggu</option>
+            <option value="Diproses" ${r.status==="Diproses"?"selected":""}>🔵 Diproses</option>
+            <option value="Selesai" ${r.status==="Selesai"?"selected":""}>✅ Selesai</option>
+        </select>
+        <button class="save-status" onclick="saveModalStatus('${escapeAttr(r.id)}')">💾 Simpan Status</button>`;
+    document.getElementById("detailModal").classList.add("show");document.body.style.overflow="hidden";
+}
+function saveModalStatus(id){changeStatus(id,document.getElementById("modalStatus").value);closeModal()}
+function closeModal(){document.getElementById("detailModal").classList.remove("show");if(!document.getElementById("confirmModal").classList.contains("show"))document.body.style.overflow=""}
+
+function openConfirm(title,text,callback){
+    setText("confirmTitle",title);setText("confirmText",text);confirmCallback=callback;
+    document.getElementById("confirmModal").classList.add("show");document.body.style.overflow="hidden";
+}
+function closeConfirm(){document.getElementById("confirmModal").classList.remove("show");confirmCallback=null;if(!document.getElementById("detailModal").classList.contains("show"))document.body.style.overflow=""}
+document.getElementById("confirmYes").onclick=()=>{const cb=confirmCallback;closeConfirm();if(cb)cb()}
+
+function resetFilters(){document.getElementById("searchReport").value="";document.getElementById("filterType").value="all";document.getElementById("filterStatus").value="all";document.getElementById("sortReport").value="newest";loadAdminReports()}
+function exportCSV(){
+    const reports=getNormalized();if(!reports.length)return showToast("⚠️ Belum ada laporan untuk diekspor.");
+    const header=["ID","User","Username","Kelas","Jenis","Judul","Lokasi","Deskripsi","Status","Tanggal","Waktu"];
+    const rows=reports.map(r=>[r.id,r.user,r.username,r.className,r.type,r.title,r.location,r.description,r.status,r.date,r.time]);
+    const csv=[header,...rows].map(row=>row.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+    downloadBlob("\uFEFF"+csv,"laporan-save-energy-school.csv","text/csv;charset=utf-8;");
+    showToast("📥 CSV berhasil diekspor.");
+}
+function backupJSON(){
+    const data={app:"Save Energy School",version:2,exportedAt:new Date().toISOString(),reports:getReports()};
+    downloadBlob(JSON.stringify(data,null,2),"backup-save-energy-school.json","application/json");
+    showToast("💾 Backup JSON berhasil dibuat.");
+}
+document.getElementById("importFile").addEventListener("change",function(){
+    const file=this.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=e=>{
+        try{
+            const parsed=JSON.parse(e.target.result);
+            const reports=Array.isArray(parsed)?parsed:parsed.reports;
+            if(!Array.isArray(reports))throw new Error("Format tidak valid");
+            openConfirm("Import Data",`Impor ${reports.length} laporan dan mengganti data lokal saat ini?`,()=>{
+                localStorage.setItem(REPORT_STORAGE,JSON.stringify(reports));selectedIds.clear();updateBulkBar();loadAdminReports();showToast("📤 Data berhasil diimpor.");
+            });
+        }catch(err){showToast("❌ File JSON tidak valid.")}
+    };
+    reader.readAsText(file);this.value="";
+});
+function downloadBlob(content,name,type){
+    const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+}
+function printDashboard(){window.print()}
+
+function toggleDarkMode(){
+    const dark=!document.body.classList.contains("dark");document.body.classList.toggle("dark",dark);
+    localStorage.setItem("darkMode",dark?"true":"false");setText("themeBtn",dark?"☀️":"🌙");
+}
+if(localStorage.getItem("darkMode")==="true"){document.body.classList.add("dark");setText("themeBtn","☀️")}
+
+function toggleSidebar(){document.body.classList.toggle("sidebar-open")}
+document.querySelectorAll(".nav-item[href^='#']").forEach(a=>a.addEventListener("click",()=>{document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));a.classList.add("active");if(innerWidth<=900)document.body.classList.remove("sidebar-open")}));
+
+function showToast(msg){
+    const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove("show"),3000);
+}
+function updateClock(){
+    const now=new Date();
+    setText("clock",now.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"}));
+    setText("dateText",now.toLocaleDateString("id-ID",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}));
+}
+function updateLastUpdate(){setText("lastUpdate","🕒 Update "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"}))}
+function logout(){
+    openConfirm("Logout Admin","Kamu akan keluar dari sesi administrator.",()=>{
+        localStorage.removeItem("loggedInUser");localStorage.removeItem("isLoggedIn");sessionStorage.clear();showToast("👋 Logout berhasil.");
+        setTimeout(()=>location.replace("login.html"),500);
+    });
+}
+
+["searchReport","filterType","filterStatus","sortReport"].forEach(id=>{
+    document.getElementById(id).addEventListener(id==="searchReport"?"input":"change",()=>loadAdminReports());
+});
+document.getElementById("detailModal").addEventListener("click",e=>{if(e.target===e.currentTarget)closeModal()});
+document.getElementById("confirmModal").addEventListener("click",e=>{if(e.target===e.currentTarget)closeConfirm()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeConfirm()}});
+
+window.addEventListener("storage",e=>{if(e.key===REPORT_STORAGE)loadAdminReports()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadAdminReports(false)});
+setInterval(()=>loadAdminReports(false),5000);
+setInterval(updateClock,1000);
+
+try{
+    const user=JSON.parse(localStorage.getItem("loggedInUser")||"null");
+    if(user){
+        const name=user.name||user.username||"Administrator";setText("adminName",name);setText("adminAvatar",name.charAt(0).toUpperCase());
+    }
+}catch(e){}
+
+updateClock();
+loadAdminReports();
+</script>
+</body>
+</html>

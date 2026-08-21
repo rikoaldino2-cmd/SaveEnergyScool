@@ -1,0 +1,4052 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="description"
+    content="Save Energy School - Platform edukasi dan monitoring hemat air dan energi di sekolah"
+>
+
+<title>Save Energy School | Smart Eco School</title>
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root{
+    --primary:#16a34a;
+    --primary-dark:#15803d;
+    --secondary:#2563eb;
+    --water:#0ea5e9;
+    --energy:#f59e0b;
+    --danger:#ef4444;
+    --purple:#8b5cf6;
+
+    --bg:#f5f7f9;
+    --card:#ffffff;
+    --text:#17202a;
+    --muted:#64748b;
+    --border:#e2e8f0;
+
+    --shadow:0 12px 35px rgba(15,23,42,.08);
+    --radius:22px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:
+    Inter,
+    Segoe UI,
+    Arial,
+    sans-serif;
+
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,
+input,
+select,
+textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid var(--border);
+}
+
+.nav-container{
+    min-height:74px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo-icon{
+    width:44px;
+    height:44px;
+
+    display:grid;
+    place-items:center;
+
+    background:#dcfce7;
+    border-radius:14px;
+    font-size:24px;
+}
+
+.logo strong{
+    display:block;
+    font-size:17px;
+}
+
+.logo small{
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+nav a{
+    padding:10px 13px;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:600;
+}
+
+nav a:hover{
+    background:#f1f5f9;
+}
+
+.btn-admin{
+    background:var(--primary);
+    color:white;
+}
+
+.menu-toggle{
+    display:none;
+
+    border:none;
+    background:#f1f5f9;
+
+    width:42px;
+    height:42px;
+    border-radius:12px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+    padding:80px 0 55px;
+
+    background:
+    radial-gradient(circle at 10% 20%,#dcfce7,transparent 35%),
+    radial-gradient(circle at 90% 10%,#dbeafe,transparent 35%),
+    #f8fafc;
+}
+
+.hero-content{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:70px;
+}
+
+.badge{
+    display:inline-flex;
+    padding:8px 14px;
+    border-radius:999px;
+
+    background:#dcfce7;
+    color:#166534;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.hero h1{
+    margin-top:20px;
+
+    font-size:clamp(42px,6vw,72px);
+    line-height:1.03;
+    letter-spacing:-3px;
+}
+
+.hero h1 span{
+    color:var(--primary);
+}
+
+.hero p{
+    margin-top:22px;
+    max-width:650px;
+
+    color:var(--muted);
+    font-size:18px;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+
+    border:none;
+    border-radius:13px;
+
+    padding:13px 20px;
+
+    font-weight:700;
+
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.btn-primary{
+    background:var(--primary);
+    color:white;
+}
+
+.btn-secondary{
+    background:#dbeafe;
+    color:#1d4ed8;
+}
+
+.btn-dark{
+    background:#111827;
+    color:white;
+}
+
+.btn-danger{
+    background:#fee2e2;
+    color:#b91c1c;
+}
+
+.hero-visual{
+    position:relative;
+    min-height:390px;
+
+    display:grid;
+    place-items:center;
+}
+
+.eco-orb{
+    width:270px;
+    height:270px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    font-size:90px;
+
+    background:
+    linear-gradient(135deg,#bbf7d0,#bfdbfe);
+
+    box-shadow:
+    0 30px 70px rgba(34,197,94,.2);
+
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0)
+    }
+
+    50%{
+        transform:translateY(-12px)
+    }
+}
+
+.floating{
+    position:absolute;
+
+    background:white;
+
+    padding:16px 20px;
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow);
+
+    font-weight:700;
+}
+
+.floating small{
+    display:block;
+    color:var(--muted);
+    font-weight:400;
+}
+
+.float-water{
+    top:35px;
+    left:10px;
+}
+
+.float-energy{
+    right:0;
+    bottom:50px;
+}
+
+
+/* =========================================================
+   DASHBOARD STATS
+========================================================= */
+
+.dashboard{
+    margin-top:-25px;
+    position:relative;
+    z-index:5;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+}
+
+.stat-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+
+    padding:22px;
+
+    box-shadow:var(--shadow);
+}
+
+.stat-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.stat-icon{
+    width:45px;
+    height:45px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:13px;
+    font-size:21px;
+}
+
+.blue{
+    background:#dbeafe;
+}
+
+.green{
+    background:#dcfce7;
+}
+
+.yellow{
+    background:#fef3c7;
+}
+
+.purple{
+    background:#ede9fe;
+}
+
+.stat-card h3{
+    margin-top:14px;
+    font-size:30px;
+}
+
+.stat-card p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.progress{
+    height:7px;
+    background:#e2e8f0;
+    border-radius:99px;
+    overflow:hidden;
+    margin-top:12px;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    width:0;
+    background:var(--primary);
+    border-radius:99px;
+    transition:1s;
+}
+
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section{
+    padding:90px 0;
+}
+
+.section-heading{
+    max-width:720px;
+    margin:0 auto 45px;
+    text-align:center;
+}
+
+.section-label{
+    display:inline-block;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    background:#dcfce7;
+    color:#166534;
+
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.5px;
+}
+
+.section-heading h2{
+    margin-top:12px;
+    font-size:clamp(30px,4vw,45px);
+    line-height:1.15;
+}
+
+.section-heading p{
+    margin-top:12px;
+    color:var(--muted);
+}
+
+
+/* =========================================================
+   CONSUMPTION
+========================================================= */
+
+.consumption{
+    background:white;
+}
+
+.consumption-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.panel{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow:var(--shadow);
+}
+
+.panel-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:25px;
+}
+
+.panel-header h3{
+    font-size:20px;
+}
+
+.panel-header span{
+    font-size:28px;
+}
+
+.metric{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:15px 0;
+
+    border-bottom:1px solid var(--border);
+}
+
+.metric:last-child{
+    border-bottom:none;
+}
+
+.metric-name{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.metric-icon{
+    width:38px;
+    height:38px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:11px;
+
+    background:#f1f5f9;
+}
+
+.metric-value{
+    font-weight:800;
+}
+
+.water-color{
+    color:var(--water);
+}
+
+.energy-color{
+    color:var(--energy);
+}
+
+
+/* =========================================================
+   CALCULATOR
+========================================================= */
+
+.calculator-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:7px;
+    font-size:13px;
+    font-weight:700;
+}
+
+.form-control{
+    width:100%;
+
+    padding:13px 14px;
+
+    border:1px solid var(--border);
+    border-radius:12px;
+
+    outline:none;
+
+    background:white;
+}
+
+.form-control:focus{
+    border-color:var(--primary);
+}
+
+.result-box{
+    margin-top:20px;
+    padding:22px;
+
+    background:#f0fdf4;
+    border-radius:17px;
+
+    border:1px solid #bbf7d0;
+}
+
+.result-number{
+    font-size:36px;
+    font-weight:900;
+    color:var(--primary);
+}
+
+
+/* =========================================================
+   DAILY WATER
+========================================================= */
+
+.water-section{
+    background:#eff8ff;
+}
+
+.water-dashboard{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.big-number{
+    font-size:54px;
+    font-weight:900;
+    color:var(--water);
+}
+
+.unit{
+    color:var(--muted);
+}
+
+.water-bar{
+    height:18px;
+    background:#dbeafe;
+    border-radius:99px;
+    overflow:hidden;
+    margin:20px 0;
+}
+
+.water-bar span{
+    display:block;
+    height:100%;
+    width:0;
+    background:var(--water);
+    transition:1s;
+}
+
+.info-note{
+    padding:15px;
+
+    background:#f8fafc;
+
+    border-radius:13px;
+
+    color:var(--muted);
+    font-size:13px;
+}
+
+
+/* =========================================================
+   ENERGY
+========================================================= */
+
+.energy-section{
+    background:#fffbeb;
+}
+
+.device-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.device{
+    padding:18px;
+
+    border:1px solid var(--border);
+    border-radius:16px;
+
+    background:white;
+}
+
+.device-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.device-icon{
+    font-size:27px;
+}
+
+.device input{
+    width:80px;
+    padding:7px;
+
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+
+/* =========================================================
+   ECO SCORE
+========================================================= */
+
+.eco-score{
+    background:
+    linear-gradient(135deg,#052e16,#14532d);
+    color:white;
+}
+
+.score-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.score-circle{
+    width:230px;
+    height:230px;
+
+    margin:auto;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    background:
+    conic-gradient(
+        #4ade80 0deg,
+        #4ade80 0deg,
+        rgba(255,255,255,.1) 0deg
+    );
+
+    position:relative;
+}
+
+.score-circle::after{
+    content:"";
+
+    position:absolute;
+    inset:20px;
+
+    border-radius:50%;
+    background:#052e16;
+}
+
+.score-content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.score-content strong{
+    display:block;
+    font-size:50px;
+}
+
+.score-content span{
+    font-size:13px;
+    opacity:.7;
+}
+
+
+/* =========================================================
+   CHECKLIST
+========================================================= */
+
+.checklist-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.checklist{
+    display:grid;
+    gap:12px;
+}
+
+.check-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:16px;
+
+    border:1px solid var(--border);
+    border-radius:14px;
+
+    background:white;
+}
+
+.check-item input{
+    width:19px;
+    height:19px;
+    accent-color:var(--primary);
+}
+
+.check-item.done{
+    background:#f0fdf4;
+    border-color:#86efac;
+}
+
+
+/* =========================================================
+   CHALLENGE
+========================================================= */
+
+.challenge-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.challenge{
+    background:white;
+    padding:27px;
+
+    border:1px solid var(--border);
+    border-radius:20px;
+
+    box-shadow:var(--shadow);
+}
+
+.challenge-icon{
+    width:55px;
+    height:55px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:16px;
+
+    background:#f1f5f9;
+
+    font-size:28px;
+}
+
+.challenge h3{
+    margin-top:18px;
+}
+
+.challenge p{
+    color:var(--muted);
+    font-size:14px;
+    margin:8px 0 16px;
+}
+
+.points{
+    color:var(--primary);
+    font-weight:900;
+}
+
+
+/* =========================================================
+   ACHIEVEMENT
+========================================================= */
+
+.achievement-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.achievement{
+    text-align:center;
+    padding:25px 15px;
+
+    background:white;
+
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.achievement-icon{
+    font-size:42px;
+    filter:grayscale(1);
+    opacity:.35;
+}
+
+.achievement.unlocked .achievement-icon{
+    filter:none;
+    opacity:1;
+}
+
+.achievement p{
+    font-size:13px;
+    margin-top:8px;
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+.quiz-section{
+    background:#f8fafc;
+}
+
+.quiz-box{
+    max-width:760px;
+    margin:auto;
+
+    background:white;
+
+    padding:35px;
+
+    border:1px solid var(--border);
+    border-radius:24px;
+
+    box-shadow:var(--shadow);
+}
+
+.quiz-number{
+    color:var(--muted);
+    font-size:13px;
+    font-weight:700;
+}
+
+.quiz-box h3{
+    margin:18px 0 25px;
+    font-size:23px;
+}
+
+.answers{
+    display:grid;
+    gap:10px;
+}
+
+.answer{
+    padding:15px;
+
+    border:1px solid var(--border);
+    background:white;
+
+    border-radius:12px;
+
+    text-align:left;
+}
+
+.answer:hover{
+    border-color:var(--primary);
+    background:#f0fdf4;
+}
+
+.answer.correct{
+    background:#dcfce7;
+    border-color:#22c55e;
+}
+
+.answer.wrong{
+    background:#fee2e2;
+    border-color:#ef4444;
+}
+
+.quiz-result{
+    margin-top:18px;
+    font-weight:700;
+}
+
+
+/* =========================================================
+   REPORT
+========================================================= */
+
+.report{
+    background:
+    linear-gradient(135deg,#2563eb,#1d4ed8);
+
+    color:white;
+}
+
+.report-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.report h2{
+    font-size:42px;
+}
+
+.report p{
+    opacity:.85;
+    margin:15px 0 25px;
+}
+
+.report-box{
+    background:white;
+    color:var(--text);
+
+    padding:25px;
+
+    border-radius:22px;
+}
+
+.report-box select,
+.report-box textarea{
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid var(--border);
+    border-radius:10px;
+
+    margin-bottom:12px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+    background:#0f172a;
+    color:white;
+    padding-top:60px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:50px;
+}
+
+.footer-grid p{
+    color:#94a3b8;
+    margin-top:12px;
+}
+
+.footer-grid h3{
+    margin-bottom:12px;
+}
+
+.footer-links{
+    display:grid;
+    gap:8px;
+}
+
+.footer-links a{
+    color:#94a3b8;
+}
+
+.footer-links a:hover{
+    color:white;
+}
+
+.copyright{
+    padding:20px;
+    text-align:center;
+    border-top:1px solid #1e293b;
+    color:#64748b;
+    font-size:13px;
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    background:#111827;
+    color:white;
+
+    padding:15px 20px;
+
+    border-radius:13px;
+
+    box-shadow:var(--shadow);
+
+    transform:translateY(100px);
+    opacity:0;
+
+    transition:.3s;
+
+    z-index:9999;
+}
+
+.toast.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px){
+
+    .hero-content,
+    .consumption-grid,
+    .calculator-grid,
+    .water-dashboard,
+    .score-grid,
+    .checklist-grid,
+    .report-grid{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .challenge-grid{
+        grid-template-columns:1fr;
+    }
+
+    .achievement-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .device-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    nav{
+        display:none;
+
+        position:absolute;
+
+        top:74px;
+        left:4%;
+        right:4%;
+
+        padding:12px;
+
+        background:white;
+
+        border:1px solid var(--border);
+        border-radius:16px;
+
+        box-shadow:var(--shadow);
+
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    nav.active{
+        display:flex;
+    }
+
+    nav a{
+        text-align:center;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .hero{
+        padding:55px 0;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .hero-visual{
+        min-height:300px;
+    }
+
+    .eco-orb{
+        width:210px;
+        height:210px;
+        font-size:70px;
+    }
+
+    .dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    .device-grid{
+        grid-template-columns:1fr;
+    }
+
+    .achievement-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .section{
+        padding:65px 0;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header class="navbar">
+
+<div class="container nav-container">
+
+<a href="#" class="logo">
+
+<span class="logo-icon">
+🌱
+</span>
+
+<div>
+
+<strong>
+Save Energy
+</strong>
+
+<small>
+Smart Eco School
+</small>
+
+</div>
+
+</a>
+
+
+<button
+class="menu-toggle"
+id="menuToggle">
+
+☰
+
+</button>
+
+
+<nav id="navMenu">
+
+<a href="#dashboard">
+Dashboard
+</a>
+
+<a href="#air">
+Air
+</a>
+
+<a href="#energi">
+Energi
+</a>
+
+<a href="#tantangan">
+Tantangan
+</a>
+
+<a href="#quiz">
+Kuis
+</a>
+
+<a href="#laporan">
+Laporan
+</a>
+
+<a
+href="login.html"
+class="btn-admin">
+
+Admin
+
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+<main>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+<div class="container hero-content">
+
+<div>
+
+<span class="badge">
+🌍 Gerakan Sekolah Peduli Lingkungan
+</span>
+
+
+<h1>
+
+Hemat Hari Ini,
+
+<span>
+Selamatkan Esok.
+</span>
+
+</h1>
+
+
+<p>
+
+Save Energy School adalah platform digital untuk membantu
+seluruh warga sekolah memahami, memantau, dan mengurangi
+penggunaan air serta energi secara lebih bijak.
+
+</p>
+
+
+<div class="hero-buttons">
+
+<a
+href="#dashboard"
+class="btn btn-primary">
+
+📊 Lihat Dashboard
+
+</a>
+
+
+<a
+href="#air"
+class="btn btn-secondary">
+
+💧 Mulai Menghemat
+
+</a>
+
+</div>
+
+</div>
+
+
+<div class="hero-visual">
+
+<div class="eco-orb">
+
+🌱
+
+</div>
+
+
+<div class="floating float-water">
+
+💧 Hemat Air
+
+<small>
+Gunakan sesuai kebutuhan
+</small>
+
+</div>
+
+
+<div class="floating float-energy">
+
+⚡ Hemat Energi
+
+<small>
+Matikan jika tidak digunakan
+</small>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     DASHBOARD
+========================================================= -->
+
+<section
+class="dashboard"
+id="dashboard">
+
+<div class="container dashboard-grid">
+
+
+<div class="stat-card">
+
+<div class="stat-top">
+
+<div class="stat-icon blue">
+💧
+</div>
+
+<span>
+Hari ini
+</span>
+
+</div>
+
+<h3 id="waterToday">
+0
+</h3>
+
+<p>
+Estimasi penggunaan air
+</p>
+
+<div class="progress">
+
+<span id="waterProgress">
+</span>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-top">
+
+<div class="stat-icon yellow">
+⚡
+</div>
+
+<span>
+Hari ini
+</span>
+
+</div>
+
+<h3 id="energyToday">
+0
+</h3>
+
+<p>
+Estimasi energi
+</p>
+
+<div class="progress">
+
+<span id="energyProgress">
+</span>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-top">
+
+<div class="stat-icon green">
+🌱
+</div>
+
+<span>
+Eco Score
+</span>
+
+</div>
+
+<h3 id="ecoScore">
+0
+</h3>
+
+<p>
+Skor kepedulian lingkungan
+</p>
+
+<div class="progress">
+
+<span id="scoreProgress">
+</span>
+
+</div>
+
+</div>
+
+
+<div class="stat-card">
+
+<div class="stat-top">
+
+<div class="stat-icon purple">
+🏆
+</div>
+
+<span id="levelName">
+Eco Beginner
+</span>
+
+</div>
+
+<h3 id="points">
+0
+</h3>
+
+<p>
+Poin kamu
+</p>
+
+<div class="progress">
+
+<span id="levelProgress">
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     TENTANG
+========================================================= -->
+
+<section class="section">
+
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-label">
+🌱 SMART ECO SCHOOL
+</span>
+
+<h2>
+Kenapa Kita Harus Hemat?
+</h2>
+
+<p>
+
+Menghemat air dan energi bukan berarti berhenti menggunakannya.
+Kita hanya perlu menggunakan sesuai kebutuhan dan menghindari
+pemborosan.
+
+</p>
+
+</div>
+
+
+<div class="consumption-grid">
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<h3>
+💧 Penggunaan Air di Sekolah
+</h3>
+
+<span>
+💦
+</span>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-name">
+
+<div class="metric-icon">
+🚿
+</div>
+
+<div>
+
+<strong>
+Toilet & Cuci Tangan
+</strong>
+
+<br>
+
+<small>
+Aktivitas harian
+</small>
+
+</div>
+
+</div>
+
+<strong class="water-color">
+± 20–40 L
+</strong>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-name">
+
+<div class="metric-icon">
+🧹
+</div>
+
+<div>
+
+<strong>
+Kebersihan
+</strong>
+
+<br>
+
+<small>
+Mengepel & membersihkan
+</small>
+
+</div>
+
+</div>
+
+<strong class="water-color">
+± 30–60 L
+</strong>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-name">
+
+<div class="metric-icon">
+🌳
+</div>
+
+<div>
+
+<strong>
+Penyiraman Tanaman
+</strong>
+
+<br>
+
+<small>
+Tergantung luas area
+</small>
+
+</div>
+
+</div>
+
+<strong class="water-color">
+± 20–50 L
+</strong>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-name">
+
+<div class="metric-icon">
+🚰
+</div>
+
+<div>
+
+<strong>
+Kebocoran
+</strong>
+
+<br>
+
+<small>
+Potensi pemborosan
+</small>
+
+</div>
+
+</div>
+
+<strong class="water-color">
+Bisa sangat besar
+</strong>
+
+</div>
+
+
+<p class="info-note">
+
+Angka di atas merupakan contoh estimasi edukatif.
+Penggunaan sebenarnya bergantung pada jumlah siswa,
+fasilitas, durasi penggunaan, dan kondisi sekolah.
+
+</p>
+
+</div>
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<h3>
+⚡ Penggunaan Energi
+</h3>
+
+<span>
+🔋
+</span>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-name">
+
+<div class="metric-icon">
+💡
+</div>
+
+<div>
+
+<strong>
+Lampu
+</strong>
+
+<br>
+
+<small>
+Ruang kelas
+</small>
+
+</div>
+
+</div>
+
+<strong class="energy-color">
+Tergantung daya
+</strong>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-name">
+
+<div class="metric-icon">
+💻
+</div>
+
+<div>
+
+<strong>
+Komputer
+</strong>
+
+<br>
+
+<small>
+Lab komputer
+</small>
+
+</div>
+
+</div>
+
+<strong class="energy-color">
+Tergantung penggunaan
+</strong>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-name">
+
+<div class="metric-icon">
+💧
+</div>
+
+<div>
+
+<strong>
+Pompa Air
+</strong>
+
+<br>
+
+<small>
+Distribusi air sekolah
+</small>
+
+</div>
+
+</div>
+
+<strong class="energy-color">
+Tergantung daya
+</strong>
+
+</div>
+
+
+<div class="metric">
+
+<div class="metric-name">
+
+<div class="metric-icon">
+🔌
+</div>
+
+<div>
+
+<strong>
+Perangkat Elektronik
+</strong>
+
+<br>
+
+<small>
+Penggunaan listrik lainnya
+</small>
+
+</div>
+
+</div>
+
+<strong class="energy-color">
+Perlu dikontrol
+</strong>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     AIR CALCULATOR
+========================================================= -->
+
+<section
+class="section water-section"
+id="air">
+
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-label">
+💧 WATER MONITOR
+</span>
+
+<h2>
+Berapa Banyak Air yang Kamu Gunakan?
+</h2>
+
+<p>
+
+Gunakan kalkulator sederhana ini untuk memperkirakan
+penggunaan air harian berdasarkan aktivitasmu.
+
+</p>
+
+</div>
+
+
+<div class="water-dashboard">
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<h3>
+Kalkulator Air Harian
+</h3>
+
+<span>
+💧
+</span>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Berapa kali menggunakan toilet?
+</label>
+
+<input
+type="number"
+id="toiletCount"
+class="form-control"
+value="4"
+min="0">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Berapa kali mencuci tangan?
+</label>
+
+<input
+type="number"
+id="handCount"
+class="form-control"
+value="6"
+min="0">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+Berapa menit menggunakan keran?
+</label>
+
+<input
+type="number"
+id="tapMinutes"
+class="form-control"
+value="5"
+min="0">
+
+</div>
+
+
+<button
+class="btn btn-primary"
+onclick="calculateWater()">
+
+💧 Hitung Penggunaan Air
+
+</button>
+
+
+<div class="result-box">
+
+<div>
+Estimasi penggunaan air:
+</div>
+
+<div class="result-number">
+
+<span id="waterResult">
+0
+</span>
+
+L / hari
+
+</div>
+
+<small>
+
+Hasil ini merupakan estimasi edukatif,
+bukan pengukuran meteran air.
+
+</small>
+
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<h3>
+🎯 Target Hemat Air
+</h3>
+
+<span>
+🏆
+</span>
+
+</div>
+
+<div class="big-number">
+
+<span id="waterTargetValue">
+100
+</span>
+
+<span class="unit">
+L
+</span>
+
+</div>
+
+<p>
+Target penggunaan air harian untuk simulasi.
+</p>
+
+
+<div class="water-bar">
+
+<span id="waterTargetBar">
+</span>
+
+</div>
+
+
+<p id="waterMessage">
+
+Mulai menghitung penggunaan air kamu.
+
+</p>
+
+
+<div class="info-note">
+
+<strong>
+💡 Tahukah kamu?
+</strong>
+
+<p>
+
+Kebocoran kecil yang dibiarkan terus-menerus
+dapat menyebabkan pemborosan air. Karena itu,
+keran atau pipa bermasalah sebaiknya segera dilaporkan.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     ENERGY CALCULATOR
+========================================================= -->
+
+<section
+class="section energy-section"
+id="energi">
+
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-label">
+⚡ ENERGY MONITOR
+</span>
+
+<h2>
+Hitung Perkiraan Penggunaan Listrik
+</h2>
+
+<p>
+
+Masukkan daya perangkat dan lama penggunaan untuk mendapatkan
+perkiraan energi yang digunakan.
+
+</p>
+
+</div>
+
+
+<div class="calculator-grid">
+
+
+<div class="panel">
+
+<div class="panel-header">
+
+<h3>
+Perangkat Elektronik
+</h3>
+
+<span>
+⚡
+</span>
+
+</div>
+
+
+<div class="device-grid">
+
+
+<!-- =====================================================
+     LAMPU
+===================================================== -->
+
+<div class="device">
+
+<div class="device-top">
+
+<span class="device-icon">
+💡
+</span>
+
+<strong>
+Lampu
+</strong>
+
+</div>
+
+<p>
+Daya (Watt)
+</p>
+
+<input
+type="number"
+id="lampPower"
+value="20"
+min="0">
+
+<p>
+Durasi (jam)
+</p>
+
+<input
+type="number"
+id="lampHour"
+value="6"
+min="0">
+
+</div>
+
+
+<!-- =====================================================
+     KOMPUTER
+===================================================== -->
+
+<div class="device">
+
+<div class="device-top">
+
+<span class="device-icon">
+💻
+</span>
+
+<strong>
+Komputer
+</strong>
+
+</div>
+
+<p>
+Daya (Watt)
+</p>
+
+<input
+type="number"
+id="pcPower"
+value="200"
+min="0">
+
+<p>
+Durasi (jam)
+</p>
+
+<input
+type="number"
+id="pcHour"
+value="5"
+min="0">
+
+</div>
+
+
+<!-- =====================================================
+     POMPA AIR
+===================================================== -->
+
+<div class="device">
+
+<div class="device-top">
+
+<span class="device-icon">
+💧
+</span>
+
+<strong>
+Pompa Air
+</strong>
+
+</div>
+
+<p>
+Daya (Watt)
+</p>
+
+<input
+type="number"
+id="waterPumpPower"
+value="250"
+min="0">
+
+<p>
+Durasi (jam)
+</p>
+
+<input
+type="number"
+id="waterPumpHour"
+value="2"
+min="0">
+
+</div>
+
+</div>
+
+
+<button
+class="btn btn-primary"
+style="margin-top:20px"
+onclick="calculateEnergy()">
+
+⚡ Hitung Energi
+
+</button>
+
+</div>
+
+
+<!-- =====================================================
+     HASIL ENERGI
+===================================================== -->
+
+<div class="panel">
+
+<div class="panel-header">
+
+<h3>
+Hasil Perhitungan
+</h3>
+
+<span>
+📊
+</span>
+
+</div>
+
+
+<div class="metric">
+
+<span>
+Energi per hari
+</span>
+
+<strong id="energyResult">
+0 kWh
+</strong>
+
+</div>
+
+
+<div class="metric">
+
+<span>
+Energi per bulan
+</span>
+
+<strong id="energyMonth">
+0 kWh
+</strong>
+
+</div>
+
+
+<div class="metric">
+
+<span>
+Perkiraan biaya
+</span>
+
+<strong id="energyCost">
+Rp0
+</strong>
+
+</div>
+
+
+<div class="result-box">
+
+<strong>
+💡 Potensi penghematan
+</strong>
+
+<p>
+
+Jika penggunaan perangkat dikurangi 20%,
+kamu dapat menghemat sebagian energi
+dan biaya listrik.
+
+</p>
+
+<h3 id="savingResult">
+Rp0
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     ECO SCORE
+========================================================= -->
+
+<section class="section eco-score">
+
+<div class="container score-grid">
+
+<div>
+
+<span class="section-label">
+🌱 ECO SCORE
+</span>
+
+<h2
+style="font-size:45px;margin-top:15px">
+
+Seberapa Peduli Kamu?
+
+</h2>
+
+<p
+style="opacity:.8;margin-top:15px">
+
+Eco Score menunjukkan perkembangan kebiasaan hemat air,
+energi, dan kepedulian terhadap lingkungan.
+
+</p>
+
+
+<div style="margin-top:25px">
+
+<p>
+Checklist selesai
+</p>
+
+<div class="progress">
+
+<span id="habitProgress">
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div
+class="score-circle"
+id="scoreCircle">
+
+<div class="score-content">
+
+<strong id="bigScore">
+0
+</strong>
+
+<span>
+ECO SCORE
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     CHECKLIST
+========================================================= -->
+
+<section class="section">
+
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-label">
+✅ DAILY HABIT
+</span>
+
+<h2>
+Kebiasaan Hemat Hari Ini
+</h2>
+
+<p>
+
+Centang kebiasaan yang sudah kamu lakukan hari ini.
+
+</p>
+
+</div>
+
+
+<div class="checklist-grid">
+
+
+<div class="panel">
+
+<h3>
+💧 Hemat Air
+</h3>
+
+
+<div
+class="checklist"
+style="margin-top:20px">
+
+
+<label class="check-item">
+
+<input
+type="checkbox"
+class="habit"
+data-points="5">
+
+Menutup keran setelah digunakan
+
+</label>
+
+
+<label class="check-item">
+
+<input
+type="checkbox"
+class="habit"
+data-points="5">
+
+Menggunakan air secukupnya
+
+</label>
+
+
+<label class="check-item">
+
+<input
+type="checkbox"
+class="habit"
+data-points="5">
+
+Tidak bermain-main dengan air
+
+</label>
+
+
+<label class="check-item">
+
+<input
+type="checkbox"
+class="habit"
+data-points="10">
+
+Melaporkan kebocoran
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h3>
+⚡ Hemat Energi
+</h3>
+
+
+<div
+class="checklist"
+style="margin-top:20px">
+
+
+<label class="check-item">
+
+<input
+type="checkbox"
+class="habit"
+data-points="5">
+
+Mematikan lampu
+
+</label>
+
+
+<label class="check-item">
+
+<input
+type="checkbox"
+class="habit"
+data-points="5">
+
+Mematikan perangkat elektronik
+
+</label>
+
+
+<label class="check-item">
+
+<input
+type="checkbox"
+class="habit"
+data-points="5">
+
+Mematikan komputer
+
+</label>
+
+
+<label class="check-item">
+
+<input
+type="checkbox"
+class="habit"
+data-points="10">
+
+Memanfaatkan cahaya alami
+
+</label>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     CHALLENGE
+========================================================= -->
+
+<section
+class="section"
+id="tantangan">
+
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-label">
+🏆 CHALLENGE
+</span>
+
+<h2>
+Tantangan Hemat Sekolah
+</h2>
+
+<p>
+
+Kumpulkan poin dan tingkatkan level kepedulian lingkunganmu.
+
+</p>
+
+</div>
+
+
+<div class="challenge-grid">
+
+
+<div class="challenge">
+
+<div class="challenge-icon">
+💧
+</div>
+
+<h3>
+Water Saver
+</h3>
+
+<p>
+
+Selesaikan seluruh checklist hemat air.
+
+</p>
+
+<span class="points">
++20 Poin
+</span>
+
+<br><br>
+
+
+<button
+class="btn btn-primary challenge-btn"
+data-points="20">
+
+Ikuti Tantangan
+
+</button>
+
+</div>
+
+
+<div class="challenge">
+
+<div class="challenge-icon">
+⚡
+</div>
+
+<h3>
+Energy Guardian
+</h3>
+
+<p>
+
+Pastikan seluruh perangkat kelas
+yang tidak digunakan sudah mati.
+
+</p>
+
+<span class="points">
++20 Poin
+</span>
+
+<br><br>
+
+
+<button
+class="btn btn-primary challenge-btn"
+data-points="20">
+
+Ikuti Tantangan
+
+</button>
+
+</div>
+
+
+<div class="challenge">
+
+<div class="challenge-icon">
+🌳
+</div>
+
+<h3>
+Eco Hero
+</h3>
+
+<p>
+
+Ikut menjaga kebersihan dan lingkungan sekolah.
+
+</p>
+
+<span class="points">
++50 Poin
+</span>
+
+<br><br>
+
+
+<button
+class="btn btn-primary challenge-btn"
+data-points="50">
+
+Ikuti Tantangan
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     ACHIEVEMENT
+========================================================= -->
+
+<section class="section">
+
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-label">
+🏅 ACHIEVEMENT
+</span>
+
+<h2>
+Pencapaianmu
+</h2>
+
+<p>
+
+Terus lakukan kebiasaan baik untuk membuka badge baru.
+
+</p>
+
+</div>
+
+
+<div class="achievement-grid">
+
+
+<div class="achievement unlocked">
+
+<div class="achievement-icon">
+🌱
+</div>
+
+<strong>
+Eco Starter
+</strong>
+
+<p>
+Memulai perjalanan hijau.
+</p>
+
+</div>
+
+
+<div class="achievement">
+
+<div class="achievement-icon">
+💧
+</div>
+
+<strong>
+Water Saver
+</strong>
+
+<p>
+Hemat air secara konsisten.
+</p>
+
+</div>
+
+
+<div class="achievement">
+
+<div class="achievement-icon">
+⚡
+</div>
+
+<strong>
+Energy Guardian
+</strong>
+
+<p>
+Menjaga penggunaan energi.
+</p>
+
+</div>
+
+
+<div class="achievement">
+
+<div class="achievement-icon">
+🏆
+</div>
+
+<strong>
+Eco Champion
+</strong>
+
+<p>
+Mencapai 100 poin.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     QUIZ
+========================================================= -->
+
+<section
+class="section quiz-section"
+id="quiz">
+
+<div class="container">
+
+<div class="section-heading">
+
+<span class="section-label">
+🧠 ECO QUIZ
+</span>
+
+<h2>
+Uji Pengetahuanmu
+</h2>
+
+<p>
+
+Jawab pertanyaan dan dapatkan poin tambahan.
+
+</p>
+
+</div>
+
+
+<div class="quiz-box">
+
+<div class="quiz-number">
+
+Pertanyaan
+
+<span id="quizNumber">
+1
+</span>
+
+dari
+
+<span id="quizTotal">
+5
+</span>
+
+</div>
+
+
+<h3 id="quizQuestion">
+
+Mematikan lampu ketika ruangan tidak digunakan
+termasuk tindakan...
+
+</h3>
+
+
+<div
+class="answers"
+id="answers">
+</div>
+
+
+<div
+class="quiz-result"
+id="quizResult">
+</div>
+
+
+<button
+class="btn btn-primary"
+id="nextQuiz"
+style="margin-top:20px;display:none">
+
+Pertanyaan Berikutnya
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     REPORT
+========================================================= -->
+
+<section
+class="section report"
+id="laporan">
+
+<div class="container report-grid">
+
+
+<div>
+
+<span class="section-label">
+🚨 REPORT SYSTEM
+</span>
+
+<h2>
+
+Temukan Masalah?
+Laporkan.
+
+</h2>
+
+<p>
+
+Melihat keran bocor, lampu menyala di ruangan kosong,
+perangkat elektronik tetap menyala, atau masalah lingkungan
+lainnya? Laporkan agar dapat segera ditindaklanjuti.
+
+</p>
+
+
+<a
+href="laporan.html"
+class="btn"
+style="background:white;color:#1d4ed8">
+
+📋 Buka Halaman Laporan
+
+</a>
+
+</div>
+
+
+<div class="report-box">
+
+<h3>
+📝 Contoh Laporan
+</h3>
+
+<br>
+
+
+<select>
+
+<option>
+Pilih kategori
+</option>
+
+<option>
+Keran / Air
+</option>
+
+<option>
+Lampu
+</option>
+
+<option>
+Pompa Air
+</option>
+
+<option>
+Komputer
+</option>
+
+<option>
+Kebersihan
+</option>
+
+</select>
+
+
+<textarea
+rows="5"
+placeholder="Jelaskan masalah yang kamu temukan...">
+</textarea>
+
+
+<button
+class="btn btn-primary"
+onclick="showToast('Laporan simulasi berhasil dicatat!')">
+
+Kirim Laporan
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+<div class="container footer-grid">
+
+
+<div>
+
+<a href="#" class="logo">
+
+<span class="logo-icon">
+🌱
+</span>
+
+<div>
+
+<strong style="color:white">
+Save Energy
+</strong>
+
+<small>
+Smart Eco School
+</small>
+
+</div>
+
+</a>
+
+
+<p>
+
+Membangun kebiasaan hemat air dan energi
+untuk menciptakan sekolah yang lebih
+peduli terhadap lingkungan.
+
+</p>
+
+</div>
+
+
+<div>
+
+<h3>
+Menu
+</h3>
+
+
+<div class="footer-links">
+
+<a href="#dashboard">
+Dashboard
+</a>
+
+<a href="#air">
+Hemat Air
+</a>
+
+<a href="#energi">
+Hemat Energi
+</a>
+
+<a href="#tantangan">
+Tantangan
+</a>
+
+<a href="#quiz">
+Kuis
+</a>
+
+</div>
+
+</div>
+
+
+<div>
+
+<h3>
+Program
+</h3>
+
+
+<div class="footer-links">
+
+<a href="#">
+Eco Challenge
+</a>
+
+<a href="#">
+Daily Habit
+</a>
+
+<a href="#">
+Eco Score
+</a>
+
+<a href="laporan.html">
+Laporan
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="copyright">
+
+© 2026 Save Energy School.
+Semua Hak Dilindungi.
+
+</div>
+
+</footer>
+
+
+<div
+class="toast"
+id="toast">
+
+Berhasil!
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   DATA
+========================================================= */
+
+let points =
+Number(
+    localStorage.getItem("saveEnergyPoints")
+) || 0;
+
+
+let ecoScore =
+Number(
+    localStorage.getItem("saveEnergyScore")
+) || 0;
+
+
+/* =========================================================
+   MENU
+========================================================= */
+
+const menuToggle =
+document.getElementById("menuToggle");
+
+const navMenu =
+document.getElementById("navMenu");
+
+
+menuToggle.addEventListener(
+    "click",
+    ()=>{
+
+        navMenu.classList.toggle("active");
+
+    }
+);
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+function showToast(message){
+
+    const toast =
+    document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show");
+
+    },2500);
+
+}
+
+
+/* =========================================================
+   WATER CALCULATOR
+========================================================= */
+
+function calculateWater(){
+
+    const toilet =
+    Number(
+        document.getElementById("toiletCount").value
+    ) || 0;
+
+
+    const hand =
+    Number(
+        document.getElementById("handCount").value
+    ) || 0;
+
+
+    const tap =
+    Number(
+        document.getElementById("tapMinutes").value
+    ) || 0;
+
+
+    /*
+    Estimasi edukatif:
+
+    Toilet = 6 liter
+    Cuci tangan = 2 liter
+    Keran = 6 liter/menit
+    */
+
+    const result =
+    (toilet * 6) +
+    (hand * 2) +
+    (tap * 6);
+
+
+    document.getElementById(
+        "waterResult"
+    ).textContent = result;
+
+
+    const target = 100;
+
+
+    let percentage =
+    (result / target) * 100;
+
+
+    percentage =
+    Math.min(percentage,100);
+
+
+    document.getElementById(
+        "waterTargetBar"
+    ).style.width =
+    percentage + "%";
+
+
+    const message =
+    document.getElementById(
+        "waterMessage"
+    );
+
+
+    if(result <= 70){
+
+        message.textContent =
+        "🌱 Sangat baik! Penggunaan air kamu cukup efisien.";
+
+    }
+
+    else if(result <= 100){
+
+        message.textContent =
+        "👍 Cukup baik. Masih ada peluang untuk menghemat.";
+
+    }
+
+    else{
+
+        message.textContent =
+        "⚠️ Penggunaan air cukup tinggi. Coba kurangi aktivitas yang tidak diperlukan.";
+
+    }
+
+}
+
+
+/* =========================================================
+   ENERGY CALCULATOR
+   HANYA:
+   - LAMPU
+   - KOMPUTER
+   - POMPA AIR
+========================================================= */
+
+function calculateEnergy(){
+
+    const devices = [
+
+        [
+            "lampPower",
+            "lampHour"
+        ],
+
+        [
+            "pcPower",
+            "pcHour"
+        ],
+
+        [
+            "waterPumpPower",
+            "waterPumpHour"
+        ]
+
+    ];
+
+
+    let wattHour = 0;
+
+
+    devices.forEach(device=>{
+
+        const power =
+        Number(
+            document.getElementById(
+                device[0]
+            ).value
+        ) || 0;
+
+
+        const hour =
+        Number(
+            document.getElementById(
+                device[1]
+            ).value
+        ) || 0;
+
+
+        wattHour +=
+        power * hour;
+
+    });
+
+
+    const kwh =
+    wattHour / 1000;
+
+
+    const month =
+    kwh * 30;
+
+
+    /*
+    Tarif simulasi.
+    Sesuaikan dengan tarif listrik
+    yang digunakan sekolah.
+    */
+
+    const tariff = 1500;
+
+
+    const cost =
+    month * tariff;
+
+
+    const saving =
+    cost * .2;
+
+
+    document.getElementById(
+        "energyResult"
+    ).textContent =
+    kwh.toFixed(2) + " kWh";
+
+
+    document.getElementById(
+        "energyMonth"
+    ).textContent =
+    month.toFixed(2) + " kWh";
+
+
+    document.getElementById(
+        "energyCost"
+    ).textContent =
+    formatRupiah(cost);
+
+
+    document.getElementById(
+        "savingResult"
+    ).textContent =
+    formatRupiah(saving);
+
+}
+
+
+function formatRupiah(value){
+
+    return new Intl.NumberFormat(
+        "id-ID",
+        {
+            style:"currency",
+            currency:"IDR",
+            maximumFractionDigits:0
+        }
+    ).format(value);
+
+}
+
+
+/* =========================================================
+   HABIT CHECKLIST
+========================================================= */
+
+const habits =
+document.querySelectorAll(
+    ".habit"
+);
+
+
+habits.forEach(habit=>{
+
+    habit.addEventListener(
+        "change",
+        ()=>{
+
+            const parent =
+            habit.closest(
+                ".check-item"
+            );
+
+
+            if(habit.checked){
+
+                parent.classList.add(
+                    "done"
+                );
+
+
+                ecoScore +=
+                Number(
+                    habit.dataset.points
+                ) || 0;
+
+
+                points +=
+                Number(
+                    habit.dataset.points
+                ) || 0;
+
+
+                showToast(
+                    "🌱 Kebiasaan baik! Poin bertambah."
+                );
+
+            }
+
+            else{
+
+                parent.classList.remove(
+                    "done"
+                );
+
+            }
+
+
+            saveData();
+
+            updateDashboard();
+
+        }
+    );
+
+});
+
+
+/* =========================================================
+   CHALLENGE
+========================================================= */
+
+document
+.querySelectorAll(
+    ".challenge-btn"
+)
+.forEach(button=>{
+
+    button.addEventListener(
+        "click",
+        ()=>{
+
+            const value =
+            Number(
+                button.dataset.points
+            ) || 0;
+
+
+            points += value;
+
+
+            saveData();
+
+            updateDashboard();
+
+
+            button.textContent =
+            "✓ Selesai";
+
+
+            button.disabled = true;
+
+
+            showToast(
+                `🏆 +${value} poin berhasil didapat!`
+            );
+
+        }
+    );
+
+});
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+function updateDashboard(){
+
+    document.getElementById(
+        "points"
+    ).textContent =
+    points;
+
+
+    document.getElementById(
+        "ecoScore"
+    ).textContent =
+    Math.min(
+        100,
+        ecoScore
+    );
+
+
+    document.getElementById(
+        "bigScore"
+    ).textContent =
+    Math.min(
+        100,
+        ecoScore
+    );
+
+
+    /* LEVEL */
+
+    let level =
+    "Eco Beginner";
+
+
+    if(points >= 100){
+
+        level =
+        "Eco Champion";
+
+    }
+
+    else if(points >= 50){
+
+        level =
+        "Eco Guardian";
+
+    }
+
+    else if(points >= 25){
+
+        level =
+        "Eco Explorer";
+
+    }
+
+
+    document.getElementById(
+        "levelName"
+    ).textContent =
+    level;
+
+
+    /* LEVEL PROGRESS */
+
+    const levelProgress =
+    Math.min(
+        (points % 100),
+        100
+    );
+
+
+    document.getElementById(
+        "levelProgress"
+    ).style.width =
+    levelProgress + "%";
+
+
+    document.getElementById(
+        "scoreProgress"
+    ).style.width =
+    Math.min(
+        ecoScore,
+        100
+    ) + "%";
+
+
+    document.getElementById(
+        "habitProgress"
+    ).style.width =
+    Math.min(
+        ecoScore,
+        100
+    ) + "%";
+
+
+    /* SCORE CIRCLE */
+
+    const degree =
+    Math.min(
+        ecoScore,
+        100
+    ) * 3.6;
+
+
+    document.getElementById(
+        "scoreCircle"
+    ).style.background =
+    `conic-gradient(
+        #4ade80 ${degree}deg,
+        rgba(255,255,255,.1) ${degree}deg
+    )`;
+
+
+    /* ACHIEVEMENT */
+
+    if(points >= 100){
+
+        document
+        .querySelectorAll(
+            ".achievement"
+        )
+        .forEach(item=>{
+
+            item.classList.add(
+                "unlocked"
+            );
+
+        });
+
+    }
+
+}
+
+
+function saveData(){
+
+    localStorage.setItem(
+        "saveEnergyPoints",
+        points
+    );
+
+
+    localStorage.setItem(
+        "saveEnergyScore",
+        ecoScore
+    );
+
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+const quizData = [
+
+    {
+        question:
+        "Mematikan lampu ketika ruangan tidak digunakan termasuk tindakan...",
+
+        answers:[
+            "Pemborosan energi",
+            "Penghematan energi",
+            "Pemborosan air",
+            "Penggunaan energi berlebihan"
+        ],
+
+        correct:1
+    },
+
+
+    {
+        question:
+        "Apa yang sebaiknya dilakukan ketika menemukan keran bocor?",
+
+        answers:[
+            "Membiarkannya",
+            "Menutup mata",
+            "Melaporkan kepada pihak sekolah",
+            "Memainkannya"
+        ],
+
+        correct:2
+    },
+
+
+    {
+        question:
+        "Manakah tindakan yang paling tepat sebelum meninggalkan kelas?",
+
+        answers:[
+            "Membiarkan perangkat menyala",
+            "Memastikan perangkat yang tidak digunakan dimatikan",
+            "Menyalakan semua lampu",
+            "Membiarkan komputer menyala"
+        ],
+
+        correct:1
+    },
+
+
+    {
+        question:
+        "Tujuan utama menghemat air adalah...",
+
+        answers:[
+            "Mengurangi kepedulian",
+            "Menghindari pemborosan",
+            "Menggunakan air sebanyak mungkin",
+            "Membiarkan keran terbuka"
+        ],
+
+        correct:1
+    },
+
+
+    {
+        question:
+        "Contoh pemanfaatan energi alami adalah...",
+
+        answers:[
+            "Menggunakan lampu sepanjang hari",
+            "Membuka tirai dan memanfaatkan cahaya matahari",
+            "Menyalakan semua perangkat",
+            "Menggunakan listrik tanpa batas"
+        ],
+
+        correct:1
+    }
+
+];
+
+
+let currentQuiz = 0;
+
+let quizScore = 0;
+
+
+const quizQuestion =
+document.getElementById(
+    "quizQuestion"
+);
+
+
+const answers =
+document.getElementById(
+    "answers"
+);
+
+
+const quizResult =
+document.getElementById(
+    "quizResult"
+);
+
+
+const nextQuiz =
+document.getElementById(
+    "nextQuiz"
+);
+
+
+function loadQuiz(){
+
+    const data =
+    quizData[
+        currentQuiz
+    ];
+
+
+    document.getElementById(
+        "quizNumber"
+    ).textContent =
+    currentQuiz + 1;
+
+
+    document.getElementById(
+        "quizTotal"
+    ).textContent =
+    quizData.length;
+
+
+    quizQuestion.textContent =
+    data.question;
+
+
+    answers.innerHTML = "";
+
+
+    quizResult.textContent = "";
+
+
+    nextQuiz.style.display =
+    "none";
+
+
+    data.answers.forEach(
+        (answer,index)=>{
+
+            const button =
+            document.createElement(
+                "button"
+            );
+
+
+            button.className =
+            "answer";
+
+
+            button.textContent =
+            answer;
+
+
+            button.onclick = ()=>{
+
+                checkAnswer(index);
+
+            };
+
+
+            answers.appendChild(
+                button
+            );
+
+        }
+    );
+
+}
+
+
+function checkAnswer(index){
+
+    const data =
+    quizData[
+        currentQuiz
+    ];
+
+
+    const buttons =
+    document.querySelectorAll(
+        ".answer"
+    );
+
+
+    buttons.forEach(
+        button=>{
+
+            button.disabled = true;
+
+        }
+    );
+
+
+    if(index === data.correct){
+
+        buttons[index]
+        .classList.add(
+            "correct"
+        );
+
+
+        quizResult.textContent =
+        "✅ Benar! +10 poin.";
+
+
+        quizScore += 10;
+
+        points += 10;
+
+    }
+
+    else{
+
+        buttons[index]
+        .classList.add(
+            "wrong"
+        );
+
+
+        buttons[data.correct]
+        .classList.add(
+            "correct"
+        );
+
+
+        quizResult.textContent =
+        "❌ Belum tepat. Jawaban yang benar sudah ditandai.";
+
+    }
+
+
+    saveData();
+
+    updateDashboard();
+
+
+    nextQuiz.style.display =
+    "inline-flex";
+
+}
+
+
+nextQuiz.addEventListener(
+    "click",
+    ()=>{
+
+        currentQuiz++;
+
+
+        if(
+            currentQuiz >=
+            quizData.length
+        ){
+
+            quizQuestion.textContent =
+            `🎉 Kuis selesai! Skor kamu ${quizScore}/50.`;
+
+
+            answers.innerHTML = "";
+
+
+            quizResult.textContent =
+            "Terima kasih sudah belajar menjaga lingkungan.";
+
+
+            nextQuiz.style.display =
+            "none";
+
+
+            showToast(
+                `🏆 Kuis selesai! +${quizScore} poin`
+            );
+
+
+            return;
+
+        }
+
+
+        loadQuiz();
+
+    }
+);
+
+
+/* =========================================================
+   DASHBOARD SIMULATION
+========================================================= */
+
+function animateNumber(
+    element,
+    target
+){
+
+    let start = 0;
+
+    const duration = 900;
+
+    const startTime =
+    performance.now();
+
+
+    function update(time){
+
+        const progress =
+        Math.min(
+            (time - startTime) /
+            duration,
+            1
+        );
+
+
+        const value =
+        Math.floor(
+            progress * target
+        );
+
+
+        element.textContent =
+        value;
+
+
+        if(progress < 1){
+
+            requestAnimationFrame(
+                update
+            );
+
+        }
+
+    }
+
+
+    requestAnimationFrame(
+        update
+    );
+
+}
+
+
+animateNumber(
+    document.getElementById(
+        "waterToday"
+    ),
+    85
+);
+
+
+animateNumber(
+    document.getElementById(
+        "energyToday"
+    ),
+    4
+);
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+loadQuiz();
+
+updateDashboard();
+
+calculateWater();
+
+calculateEnergy();
+
+</script>
+
+</body>
+</html>
